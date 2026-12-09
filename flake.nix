@@ -3,12 +3,10 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    # Smelter compositor binary, built from source. @swmansion/smelter-node
-    # 0.5.0-rc.1 uses RC 482f554a, but that commit doesn't build with nix
-    # (duplicate `mp4 0.14.0` in Cargo.lock, missing aws-lc), so this pins
-    # master 07b73879, the first commit after it with both fixed.
+    # Smelter compositor binary, built from source at commit 5beca7eb, the same
+    # commit as the build @swmansion/smelter-node 0.5.0-rc.2 downloads.
     # The flake lives in the tools/nix subdirectory of the repo.
-    smelter.url = "github:software-mansion/smelter/07b738792493519d9f6e6a0e6bcacb740df394dc?dir=tools/nix";
+    smelter.url = "github:software-mansion/smelter/5beca7ebe1e984bc761c72b283c4a570c0cf8d1b?dir=tools/nix";
   };
 
   outputs = inputs@{ flake-parts, ... }:
