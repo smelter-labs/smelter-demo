@@ -1,4 +1,4 @@
-FROM ghcr.io/smelter-labs/smelter-rc:482f554a-x86_64
+FROM ghcr.io/smelter-labs/smelter-rc:5beca7eb-x86_64
 
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
