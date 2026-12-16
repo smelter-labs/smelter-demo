@@ -3,6 +3,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 
 import { SmelterInstance } from './smelter';
+import { monitorSmelter } from './smelterWatchdog';
 import { routes } from './server/routes';
 import { state } from './server/serverState';
 import { PythonBridge } from './server/pythonBridge';
@@ -30,6 +31,7 @@ async function run() {
 
   console.log('Start Smelter instance');
   await SmelterInstance.init();
+  void monitorSmelter();
 
   new PythonBridge({
     port: PYTHON_WS_PORT,
