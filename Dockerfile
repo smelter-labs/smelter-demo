@@ -57,7 +57,7 @@ RUN CI=1 pnpm install --filter smelter-app... && pnpm build
 ENV SIDECAR_PYTHON=/home/$USERNAME/sidecar-venv/bin/python3
 RUN python3 -m venv /home/$USERNAME/sidecar-venv && \
   $SIDECAR_PYTHON -m pip install --no-cache-dir --upgrade pip && \
-  $SIDECAR_PYTHON -m pip install --no-cache-dir torch==2.15.0 torchaudio --index-url https://download.pytorch.org/whl/cpu && \
+  $SIDECAR_PYTHON -m pip install --no-cache-dir torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu && \
   $SIDECAR_PYTHON -m pip install --no-cache-dir -r sidecar/requirements.txt
 
 # Pre-fetch whisper-base (~140 MB) and silero-vad (~2 MB) model weights so
